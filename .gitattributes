@@ -1,0 +1,3 @@
+# Keep notes in LF on every machine, so a restore does not rewrite every line ending.
+# text=auto still leaves binaries (07 Attachments) alone.
+* text=auto eol=lf
