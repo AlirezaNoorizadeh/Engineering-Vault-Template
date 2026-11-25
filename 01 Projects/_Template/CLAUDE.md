@@ -45,19 +45,21 @@ project's file wins for project work.
 ├── 02 Architecture & Decisions/   ← ADRs: (C) ADR-NNNN - <Decision as a sentence>.md
 ├── 03 Build Log/                  ← One note per session: YYYY-MM-DD — <what happened>.md
 ├── 04 Shipped/                    ← What reached users, with the commit
-├── 05 System/                     ← Project-only conventions, and links to the root 02 Knowledge
+├── 05 System/                     ← Project-only conventions
 ├── 06 Skills/                     ← Project workflows
 ├── 07 Attachments/                ← Images, PDFs, drawings
 ├── 08 Iteration Logs/             ← Checklists for a repeated migration or review
-└── 09 Findings/                   ← Audit findings and their register
+├── 09 Findings/                   ← Audit findings and their register
+└── 10 Knowledge/                  ← The engineering rules this project uses, and their index
 ```
 
 
 ## Knowledge
 
-Shared engineering rules live in the root vault, `../../02 Knowledge/`, not in this project. Rules this
-project found or relies on: [[(C) {{NAME}} — Knowledge Used]]. A new rule goes there and is linked from
-that note — see [[capture-rule]].
+The engineering rules this project uses live in its own `10 Knowledge/`, so the folder can be shared on
+its own. Index, with what is true only here: [[(C) {{NAME}} — Knowledge Used]]. A new rule goes in that
+folder with a row in the index; a rule another project already has is copied in, not rewritten — see
+[[capture-rule]].
 
 
 ## Current Status

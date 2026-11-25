@@ -12,19 +12,22 @@ the next session — in this project or another — will find.
 
 ## Steps
 
-1. **Check it is not already written.** Search `02 Knowledge/` for the same subject. If it exists,
-   extend that note instead of creating a second one.
-2. **Decide where it belongs.** If it could apply in any other project, it goes to
-   `02 Knowledge/<Topic>/(C) <Area> — The <Name> Rule.md`, even though one project found it. Only a
-   convention that makes no sense outside this project stays in the project's `05 System/`. If no topic
-   fits, propose one rather than filing it under a wrong one.
+1. **Check it is not already written.** Search the registry, `02 Knowledge/(C) Knowledge — Index.md`, for
+   the same subject.
+   - **This project already holds it:** extend that note, then do step 6.
+   - **Another project holds it:** copy that file unchanged into this project's `10 Knowledge/`, add this
+     project to the rule's row in the registry, and go to step 5. Do not write a second version.
+2. **Decide where it belongs.** A rule that could apply in any other project goes to this project's
+   `10 Knowledge/(C) <Area> — The <Name> Rule.md`. A convention that makes no sense outside this project
+   goes to the project's `05 System/` instead, and stops here.
 3. **Use the house format:**
 
    ```markdown
+   <!-- Created YYYY-MM-DD by Claude. -->
    # <Area> — The <Name> Rule
 
    **Written:** YYYY-MM-DD, <what triggered it>
-   **Related:** [[<another note in 02 Knowledge>]]
+   **Related:** [[<another rule in this project's 10 Knowledge>]]
 
    <The rule in one or two sentences, in bold where it matters.>
 
@@ -32,14 +35,17 @@ the next session — in this project or another — will find.
    <The mechanism — what actually happens, with the code or query that shows it.>
 
    ## How to check
-   <A command or a search that finds every violation, and today's count.>
+   <A command or a search that finds every violation.>
    ```
 
    Write it in general form and in English: no project's names, paths, tickets, counts or people. Use generic
-   examples (`Order`, `Thing`). A note in `02 Knowledge/` never links into a project.
-4. **Register it.** Add a line to `02 Knowledge/<Topic>/(C) <Topic> — Index.md`, and update that topic's count in `(C) Knowledge — Index.md`.
-5. **Link from the project.** Add a row to the project's `05 System/(C) <Project> — Knowledge Used.md`, with only
-   what is true here: file paths, the local shape to copy, ticket or checklist ids. Link the rule from the
+   examples (`Order`, `Thing`). This is what keeps the copies in different projects identical. A **Related**
+   link only names a rule this project also holds; copy that rule in if it is missing.
+4. **Register it.** Add a row to the registry: rule name, topic, the projects that hold a copy.
+5. **Link from the project.** Add a row to `10 Knowledge/(C) <Project> — Knowledge Used.md`, with only what is
+   true here: file paths, the local shape to copy, ticket or checklist ids, counts. Link the rule from the
    session's build-log note.
+6. **Changing a rule changes every copy.** The registry lists them. Apply the same edit to each, in this
+   session, then run the drift check in the registry: it must print nothing.
 
-Measured numbers only: a count in a rule note comes from a command run in this session.
+Measured numbers only: a count in a `Knowledge Used` row comes from a command run in this session.

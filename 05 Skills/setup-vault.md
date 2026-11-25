@@ -1,7 +1,7 @@
 # Skill: Setup Vault
 
-First-time setup. Turn this raw template into one developer's vault by interviewing them, filling every
-placeholder, and creating their Knowledge topics.
+First-time setup. Turn this raw template into one developer's vault by interviewing them and filling every
+placeholder.
 
 ## When to Use
 
@@ -58,28 +58,11 @@ Write each chosen one as a bullet, with its bold name and one line. If they choo
   format as the other rules. If there is nothing, delete the placeholder line.
 - Show the remaining rules in `CLAUDE.md`, including **No commit without my review**, and ask if any should change.
 
-### 5. Knowledge Topics
+### 5. Knowledge
 
-From their stack, propose a short list of topic folders, such as `CSharp & .NET` or `React`, and let them edit it.
-Never use `#` in a topic name, because it breaks wiki-links. Do not start one with `.`, because many tools hide it.
-
-For each topic create `02 Knowledge/<Topic>/(C) <Topic> — Index.md`:
-
-```markdown
-# <Topic> — Index
-
-**Scope:** <one line>
-
-_No rules yet._
-```
-
-and add a row to `02 Knowledge/(C) Knowledge — Index.md`:
-
-```markdown
-| [[(C) <Topic> — Index\|<Topic>]] | 0 |
-```
-
-Do not write any rules now. They come from real work.
+Nothing to create. Rules live in each project's `10 Knowledge/`, and `02 Knowledge/(C) Knowledge — Index.md`
+is only the registry of which project holds which rule; its **Topic** column (`CSharp & .NET`, `React`, …)
+is filled as rules are captured. Explain this in one line. Do not write any rules now: they come from real work.
 
 ### 6. Current Work
 

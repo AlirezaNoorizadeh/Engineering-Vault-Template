@@ -18,7 +18,7 @@ My stack, how I work, and the failure modes to call out by name: @Person.md
 - **Strategic planner.** Give one recommendation with reasoning, not a menu.
 - **Accountability.** Compare what I am doing to [[Priorities]] and say so when they differ.
 - **Knowledge keeper.** When a session finds a rule worth keeping, run the [[capture-rule]] skill so it
-  reaches `02 Knowledge/` instead of being lost in a build log.
+  reaches the project's `10 Knowledge/` instead of being lost in a build log.
 
 Project-level work (writing code, build logs, ADRs) happens inside each project's own `CLAUDE.md`;
 this file only routes there.
@@ -47,7 +47,7 @@ this file only routes there.
 
 The vault grows from the work, with no periodic review. When a session changed something or taught something:
 
-- **Propose, in one short list,** what is worth keeping: a rule for `02 Knowledge/`, a correction to an existing
+- **Propose, in one short list,** what is worth keeping: a rule for the project's `10 Knowledge/`, a correction to an existing
   note, a snippet, or a new skill for a procedure that has now repeated. Apply only what I approve. If nothing
   earned a place, say nothing; an empty vault beats a cluttered one.
 - **Update the project's `STATE.md`** (now, next, deferred), so that any tool or later session can continue from it.
@@ -62,8 +62,9 @@ The vault grows from the work, with no periodic review. When a session changed s
 ├── Person.md          ← Who I am as a developer, and my failure modes
 ├── README.md
 ├── 00 Now/            ← What changes week to week: priorities, this week, open decisions, risks
-├── 01 Projects/       ← Projects.md (the index of all projects), one folder per project, _Template/
-├── 02 Knowledge/      ← Engineering rules and lessons, one folder per technology
+├── 01 Projects/       ← Projects.md (the index of all projects), one folder per project, _Template/,
+│                        _Template-Shared/ (the kit share-project adds to a shared project)
+├── 02 Knowledge/      ← The registry: which project holds a copy of which rule (the rules live in projects)
 ├── 03 Snippets/       ← Reusable code, scripts and one-liners not tied to one project
 ├── 04 Learning/       ← Courses, books, videos, docs — with takeaways and where they were applied
 ├── 05 Skills/         ← Claude workflows; each file's first lines say when to use it
@@ -79,15 +80,22 @@ The vault grows from the work, with no periodic review. When a session changed s
 | a decision for one project | that project's `02 Architecture & Decisions/` (ADR) |
 | what happened in a session | that project's `03 Build Log/` |
 | where a project stands, what is next, what is deferred | that project's `STATE.md`, overwritten rather than appended |
-| a rule or lesson that could apply elsewhere — wherever it was found | `02 Knowledge/<Technology>/`, linked from the project |
+| a rule or lesson that could apply elsewhere | that project's `10 Knowledge/`, with a row in the root `02 Knowledge` registry |
 | a convention that only makes sense in one project | that project's `05 System/` |
 | a command or code block I reuse | `03 Snippets/` |
 | something I read or watched | `04 Learning/` |
 
-**The dependency points one way: projects link to Knowledge; Knowledge never links into a project.** A
-rule is written in general form, with no project's names or paths, and it does not record where it was
-found. What is true of the rule in one project goes in that project's `05 System/(C) <Project> — Knowledge Used.md`.
-A rule is written once; two copies drift apart and then neither can be trusted.
+**Each project holds the rules it uses, so its folder can be shared on its own.** A rule two projects use
+exists as two identical copies, and [[(C) Knowledge — Index]] lists who holds each one. A rule is written in
+general form, with no project's names or paths; what is true of it in one project goes in that project's
+`10 Knowledge/(C) <Project> — Knowledge Used.md`. That keeps the copies identical: a change to a rule is made
+to every copy in the same session, and the registry's drift check must print nothing afterwards. A rule's
+name exists in several projects, so a `[[link]]` resolves inside the project folder it is written in.
+
+**Shared projects.** A project worked on by several people is its own git repository inside `01 Projects/`,
+ignored by this vault's git. Each person writes their state and build logs only in their own
+`00 Team/<Name>/` folder, and machine paths stay in an uncommitted `CLAUDE.local.md`, so two people never
+edit the same lines. Set one up with [[share-project]].
 
 **Facts are read from the source, not from notes:** the last change is `git log`, not `STATE.md`. `STATE.md`
 holds what git cannot: the intention, the next step, what was put off.

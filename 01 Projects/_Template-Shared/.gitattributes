@@ -1,0 +1,11 @@
+# Keep notes in LF on every machine, so a restore does not rewrite every line ending.
+* text=auto eol=lf
+
+# Index notes collect rows from several people at once. Union merge keeps both sides' new lines instead
+# of stopping on a conflict. Only for append-mostly notes: a line both sides edited comes out twice, and
+# has to be tidied by hand.
+**/*Register.md merge=union
+**/*Knowledge?Used.md merge=union
+
+# The hook must stay LF, or sh on Windows reads "#!/bin/sh\r".
+.githooks/* text eol=lf

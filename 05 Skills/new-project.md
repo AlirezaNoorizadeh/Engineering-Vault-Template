@@ -18,12 +18,15 @@ above it on that list, and ask for the reason it exists now. Continue only on a 
 6. **Vault kind** — ask this with AskUserQuestion:
    - **Full** — the documentation lives in `01 Projects/<Name>/`. Choose it for most projects.
    - **Pointer only** — the documentation lives inside the code repository and is committed with the code;
-     `01 Projects/<Name>/` holds only a pointer. Choose it when other people work in the repository, or when notes must ship with the code.
+     `01 Projects/<Name>/` holds only a pointer. Choose it when the notes must ship with the code.
+   - **Own repo (shared)** — a full vault that is also its own git repository, shared with other people
+     who keep their own vaults. Choose it when a team shares the notes but not your whole vault.
 7. **Claude's role** — writes the code, completes half-built work, or reviews.
 8. **Done** — what "shipped" means for this project, concretely.
 9. **Language** — conversation language and who the end user is (sets how technical the explanations are).
 
-Then follow the section for the chosen kind, and finish with **Register It**.
+Then follow the section for the chosen kind, and finish with **Register It**. For **Own repo**, do
+**Full Vault** first, then run [[share-project]].
 
 ## Full Vault
 
@@ -33,7 +36,7 @@ cp -R "01 Projects/_Template" "01 Projects/<Name>"
 
 In the copy:
 
-1. Rename `05 System/(C) {{NAME}} — Knowledge Used.md`, using the project's name.
+1. Rename `10 Knowledge/(C) {{NAME}} — Knowledge Used.md`, using the project's name.
 2. Replace every `{{PLACEHOLDER}}` in `CLAUDE.md`, `STATE.md` and that note. `{{VAULT_ROOT}}` is this vault's absolute path, read from the disk. Fill the technical baseline from the project's files, not from memory; if there is no code yet, say so.
 3. Check that nothing is left, from inside the copy: `grep -rl "{{" .` must print nothing.
 
@@ -66,9 +69,9 @@ The documentation for this project lives in its repository, not here:
 Do not add notes here: a second copy would drift from the real one without anyone noticing.
 ```
 
-Copy `_Template` to `<code path>/Vault/` and fill it as in **Full Vault**, with these differences: its `Where Things
-Are` names the repository path, and its `Knowledge` section uses the absolute path of this vault's `02 Knowledge/`.
-Wiki-links do not resolve across the two folders, so name a Knowledge rule by its full path in the `Knowledge Used` note.
+Copy `_Template` to `<code path>/Vault/` and fill it as in **Full Vault**, with one difference: its `Where Things
+Are` names the repository path. Its rules live in `<code path>/Vault/10 Knowledge/` like any other project's;
+add each one to the registry in the root `02 Knowledge/` under the project's name.
 
 ## Register It
 

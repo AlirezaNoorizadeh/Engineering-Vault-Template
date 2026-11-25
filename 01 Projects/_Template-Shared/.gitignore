@@ -1,0 +1,10 @@
+# Per-machine identity and paths: who runs sessions here and where the code clones are. Never shared.
+CLAUDE.local.md
+
+# Editor state
+.vs/
+
+# OS noise
+Thumbs.db
+.DS_Store
+desktop.ini

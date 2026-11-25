@@ -1,0 +1,28 @@
+#!/bin/sh
+# Shared vault: refuses a commit that changes another person's folder under "00 Team/".
+# Enable once per clone:  git config core.hooksPath .githooks
+# The committer is the "Owner:" line of CLAUDE.local.md (not committed, one per machine).
+
+# A merge commit carries the others' changes by design, so it is not checked.
+git rev-parse -q --verify MERGE_HEAD >/dev/null && exit 0
+
+root=$(git rev-parse --show-toplevel)
+owner=$(sed -n 's/^Owner:[[:space:]]*//p' "$root/CLAUDE.local.md" 2>/dev/null | head -n 1 | tr -d '\r' | sed 's/[[:space:]]*$//')
+
+if [ -z "$owner" ]; then
+    echo "pre-commit: CLAUDE.local.md has no 'Owner:' line, so this commit cannot be checked." >&2
+    echo "Copy CLAUDE.local.example.md to CLAUDE.local.md and fill it in." >&2
+    exit 1
+fi
+
+# --no-renames: a file moved out of someone's folder shows as a delete there.
+others=$(git -c core.quotepath=off diff --cached --name-only --no-renames \
+    | awk -F/ -v me="$owner" '$1 == "00 Team" && NF > 2 && $2 != me')
+
+if [ -n "$others" ]; then
+    echo "pre-commit: these files are in another person's folder; only they change them:" >&2
+    echo "$others" | sed 's/^/    /' >&2
+    echo "Unstage them (git restore --staged <file>) and write a '## For <Name>' section in your own STATE.md." >&2
+    exit 1
+fi
+exit 0
