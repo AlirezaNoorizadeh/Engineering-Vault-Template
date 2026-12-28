@@ -27,10 +27,13 @@ project; follow the project's `README.md` and do not copy those values into the 
 3. **Check every filled path.** From the vault root in Git Bash:
 
    ```bash
-   grep -E '^[A-Z][A-Z0-9_]*="[^"]+"' CLAUDE.local.md | while IFS='=' read -r name value; do
-     p=$(eval echo "$value"); [ -e "$p" ] && echo "ok   $name" || echo "MISSING $name -> $p"
+   grep -E '^[A-Z][A-Z0-9_]*="[^"]+"' CLAUDE.local.md | while IFS= read -r line; do
+     eval "$line"; name=${line%%=*}; p=${!name}
+     [ -e "$p" ] && echo "ok   $name" || echo "MISSING $name -> $p"
    done
    ```
+
+   Lines are read in order, so a path may build on one above it: `ACME_API="$SOURCE_REPOS/acme-api"`.
 
    Every filled path must print `ok`. A path that is only on another computer's list prints `MISSING` here:
    fix it or empty it.

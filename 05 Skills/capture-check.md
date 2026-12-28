@@ -38,7 +38,7 @@ These fire mid-session. Waiting for the end of the session is how they get lost.
    English.
 4. **Approval is per item.** "Add the snippet" approves the snippet, not the whole list. Ask again about
    the rest, briefly.
-5. **If nothing earned a place, say so in one line and stop.** An empty vault beats a cluttered one.
+5. **If nothing earned a place, say nothing.** An empty vault beats a cluttered one.
 
 ## What this is not
 
